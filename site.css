@@ -416,3 +416,8 @@ html:not(.motion) .chaos-lead h2{margin-left:auto;margin-right:auto}
 @media (max-width:600px){.team-hand{--w:calc((100vw - 100px)/2)}}
 @media (max-width:380px){.team-hand{--w:calc((100vw - 84px)/2)}}
 @media (max-width:860px){.az-page:not(.be-page) main.az.az-hero .hand{padding-left:calc(var(--w)*.32)}}
+/* WebKit/Safari: Vorder- und Rückseite sauber trennen */
+.motion .pc .front{-webkit-transform:translateZ(1px);transform:translateZ(1px)}
+.motion .pc .back{-webkit-transform:rotateY(180deg) translateZ(1px);transform:rotateY(180deg) translateZ(1px)}
+.motion .fly li.pc{-webkit-transform-style:preserve-3d}
+.motion .pc .front{opacity:var(--of,0)}.motion .pc .back{opacity:var(--ob,0)}
