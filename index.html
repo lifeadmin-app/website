@@ -3,149 +3,152 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Life Admin, eine Idee von Azubis für Azubis</title>
-<meta name="description" content="Life Admin ist eine App-Idee von vier Azubis an der John-F.-Kennedy-Schule in Esslingen. Sie soll Azubis beim Start im Betrieb und im neuen Alltag begleiten. Ein Projekt im Gründerwettbewerb Jugend gründet.">
-<meta name="theme-color" content="#13243b">
-<meta property="og:title" content="Life Admin, eine Idee von Azubis für Azubis">
-<meta property="og:description" content="Eine App-Idee, die Azubis beim Start im Betrieb und im neuen Alltag begleiten soll. Ein Projekt im Gründerwettbewerb Jugend gründet.">
+<title>LifeAdmin | Der Joker für Ausbildung und Alltag</title>
+<meta name="description" content="LifeAdmin ist eine App-Idee von vier Azubis an der John-F.-Kennedy-Schule in Esslingen, für Azubis im Betrieb und im eigenen Leben. Ein Projekt im Gründerwettbewerb Jugend gründet.">
+<meta name="theme-color" content="#1d1c48">
+<meta property="og:title" content="LifeAdmin, der Joker für Ausbildung und Alltag">
+<meta property="og:description" content="Mit der Ausbildung kommt alles auf einmal. Vier Azubis aus Esslingen arbeiten an einer Antwort darauf.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lifeadmin-app.de/">
+<meta property="og:locale" content="de_DE">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<script>document.documentElement.className+=' js'</script>
-<link rel="preload" href="bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css">
+<script>document.documentElement.className+=' js'+(window.matchMedia('(prefers-reduced-motion: reduce)').matches?'':' motion');setTimeout(function(){if(!window.laReady)document.documentElement.classList.remove('motion')},4000)</script>
+<link rel="stylesheet" href="site.css?v=3">
 </head>
-<body>
+<body class="cine">
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<canvas id="aurora" aria-hidden="true"></canvas>
+<canvas id="dots" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
 
-<main>
-<div class="dark">
-<header class="bar wrap">
-  <a class="logo" href="./" aria-label="Life Admin, Startseite">Life <span>Admin</span></a>
+<header class="bar wrap top">
+  <a class="logo" href="#hero" aria-label="LifeAdmin, Startseite"><svg class="mark" viewBox="0 0 64 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#d45a38"/><circle cx="44" cy="20" r="18" fill="#3559d1"/><path d="M32 6.58A18 18 0 0 1 32 33.42A18 18 0 0 1 32 6.58Z" fill="#fff"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><rect x="7" y="16" width="14" height="10.5" rx="2"/><path d="M11 16v-2.6h6V16"/><path d="M44.5 21.5 51 15l6.5 6.5M46.5 20v7.5h9V20"/></g></svg>LifeAdmin</a>
   <nav aria-label="Hauptnavigation">
-    <a href="#jahr">Das erste Jahr</a>
-    <a href="#betriebe">Für Betriebe</a>
+    <a class="keep" href="azubis.html"><span class="m-hide">Für </span>Azubis</a>
+    <a class="keep" href="betriebe.html"><span class="m-hide">Für </span>Betriebe</a>
     <a href="#team">Team</a>
-    <a class="keep" href="azubis.html">Für Azubis</a>
-    <a class="pill" href="https://docs.google.com/forms/d/e/1FAIpQLScT10VEf6B8ogSbmavc-z9oeF6GO6FJwXLNmKIJ01Z1cHeh7Q/viewform">Zur Umfrage</a>
+    <a class="pill" href="#mitmachen">Mitmachen</a>
   </nav>
 </header>
-<div class="journey wrap">
-  <div class="steps">
-    <section class="intro" id="inhalt" tabindex="-1" data-step="0">
-      <p class="kicker">Eine Idee von Azubis für Azubis, entwickelt im Gründerwettbewerb Jugend gründet</p>
-      <h1>Das erste Ausbildungsjahr, gut begleitet.</h1>
-      <p class="lead">Wer eine Ausbildung beginnt, startet gleich zweimal neu, im Betrieb und in einem neuen Lebensabschnitt. Life Admin soll Azubis bei beidem begleiten, kompakt, spielerisch und genau dann, wenn etwas ansteht.</p>
-      <div class="cta">
-        <a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLScT10VEf6B8ogSbmavc-z9oeF6GO6FJwXLNmKIJ01Z1cHeh7Q/viewform">Umfrage für Ausbildungsbetriebe</a>
-        <a class="btn quiet" href="#jahr">So könnte es aussehen</a>
-      </div>
-      <div class="mini" aria-hidden="true"><div class="mini-screen"><div class="clock"><span>6:58</span><small>1. September</small></div><div class="note b"><div class="ic">LA</div><div><div class="t">Life Admin<i>jetzt</i></div>Falls du mal krank wirst, so meldest du dich in deinem Betrieb richtig ab.</div></div></div></div>
-      <p class="legend"><span class="tag b">Im Betrieb ankommen</span><span class="tag p">Privat alles im Griff</span></p>
-    </section>
 
-    <div id="jahr" class="anchor" aria-hidden="true"></div>
+<main id="inhalt" tabindex="-1">
 
-    <section class="step" data-step="1" data-kind="b">
-      <p class="when">Zwei Wochen vor dem Start</p>
-      <h2>Den Betrieb schon vorher kennenlernen</h2>
-      <p>Freiwillig und in kurzen Einheiten von wenigen Minuten, mit Produkten, Abläufen und Kennzahlen, die der Betrieb freigibt.</p>
-      <div class="inline-note b"><b>Life Admin</b> In zwei Wochen geht es los. Lerne in fünf Minuten kennen, was dein Betrieb herstellt.</div>
-    </section>
-
-    <section class="step" data-step="2" data-kind="b">
-      <p class="when">Der erste Tag</p>
-      <h2>Was am ersten Tag wichtig ist</h2>
-      <p>Krankmeldung, Berichtsheft, Arbeitszeiten. Aus den Unterlagen des Betriebs sollen kurze, spielerische Lerneinheiten werden, nach dem Prinzip bekannter Sprachlern-Apps.</p>
-      <div class="inline-note b"><b>Life Admin</b> Falls du mal krank wirst, so meldest du dich in deinem Betrieb richtig ab.</div>
-    </section>
-
-    <section class="step" data-step="3" data-kind="p">
-      <p class="when">Nach dem ersten Monat</p>
-      <h2>Die erste Gehaltsabrechnung verstehen</h2>
-      <p>Ein persönlicher Fahrplan soll zeigen, welche Themen gerade anstehen, von der Gehaltsabrechnung über Versicherungen bis zur ersten eigenen Wohnung. Verständlich erklärt aus offiziellen Quellen, unabhängig und ohne Werbung.</p>
-      <div class="inline-note p"><b>Life Admin</b> Dein erster Monat ist geschafft. So liest du deine Gehaltsabrechnung in zwei Minuten.</div>
-    </section>
-
-    <section class="step" data-step="4" data-kind="b">
-      <p class="when">Vor dem Abteilungswechsel</p>
-      <h2>Vorbereitet in die neue Abteilung</h2>
-      <p>Vorab die Begriffe und Abläufe der neuen Abteilung kennenlernen. Dazu ein Steckbrief, den der Azubi selbst ausfüllt und freiwillig an die neue Abteilung weitergibt.</p>
-      <div class="inline-note b"><b>Life Admin</b> In drei Tagen startest du im Einkauf. Lust auf eine kurze Einheit vorab?</div>
-    </section>
-
-    <section class="step" data-step="5" data-kind="p">
-      <p class="when">Im Februar</p>
-      <h2>Keine Frist verpassen, keine Chance übersehen</h2>
-      <p>Erinnerungen zur richtigen Zeit, dazu Chancen wie Stipendien, Auslandsaufenthalte, Weiterbildungen und Wettbewerbe.</p>
-      <div class="inline-note p"><b>Life Admin</b> Für zwei Stipendien läuft bald die Bewerbungsfrist. Beide passen zu deiner Ausbildung.</div>
-    </section>
-
-    <section class="step last" data-step="6" data-kind="p">
-      <p class="when">Wenn der Umzug ansteht</p>
-      <h2>Die erste eigene Wohnung</h2>
-      <p>Vom Mietvertrag bis zu den wichtigen Versicherungen soll der Fahrplan zeigen, worauf es beim ersten eigenen Zuhause ankommt.</p>
-      <div class="inline-note p"><b>Life Admin</b> Du hast eine Wohnung in Aussicht? Darauf solltest du beim Mietvertrag achten.</div>
-    </section>
-  </div>
-
-  <div class="stage" aria-hidden="true">
-    <div class="phone-wrap">
-      <div class="phone" id="phone">
-        <div class="screen">
-          <div class="island"></div>
-          <div class="clock"><span id="ph-time">7:42</span><small id="ph-date">1. September</small></div>
-          <div class="stack" id="stack"><div class="note b"><div class="ic">LA</div><div><div class="t">Life Admin<i>jetzt</i></div>Willkommen! Ab jetzt melden wir uns, wenn in deiner Ausbildung etwas ansteht.</div></div></div>
-        </div>
-      </div>
-      <p class="caption">So könnte es aussehen</p>
-    </div>
-  </div>
-</div>
-</div>
-
-<div class="light">
-<section id="betriebe" class="wrap block">
-  <h2 class="h2">Was Ausbildungsbetriebe davon haben könnten</h2>
-  <div class="trio">
-    <div><h3>Fachkräfte sparen Zeit</h3><p>Gespräche sollen seltener an Grundbegriffen hängen bleiben, so kommen Fachkräfte schneller zum eigentlichen Thema.</p></div>
-    <div><h3>Freier Kopf für die Ausbildung</h3><p>Wer Versicherungen, Fristen und Papierkram im Griff hat, kann sich besser auf die Arbeit konzentrieren.</p></div>
-    <div><h3>Starkes Argument im Recruiting</h3><p>Betriebe zeigen Bewerbern, dass sie ihre Azubis über den Betrieb hinaus begleiten.</p></div>
+<section class="s-intro" id="hero">
+  <div class="intro-in">
+    <svg class="intro-mark" viewBox="0 0 64 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#d45a38"/><circle cx="44" cy="20" r="18" fill="#3559d1"/><path d="M32 6.58A18 18 0 0 1 32 33.42A18 18 0 0 1 32 6.58Z" fill="#fff"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><rect x="7" y="16" width="14" height="10.5" rx="2"/><path d="M11 16v-2.6h6V16"/><path d="M44.5 21.5 51 15l6.5 6.5M46.5 20v7.5h9V20"/></g></svg>
+    <p class="kicker">Eine Idee von Azubis für Azubis</p>
+    <h1 class="brand">LifeAdmin</h1>
+    <p class="tagline">Der Joker für <span class="t-job">Ausbildung</span> und&nbsp;<span class="t-home">Alltag</span>.</p>
+    <a class="btn story" href="#chaos">Warum wir das bauen <span aria-hidden="true">↓</span></a>
   </div>
 </section>
 
-<section class="wrap block split">
-  <h2 class="h2">So einfach soll es sein</h2>
-  <div class="duo">
-    <div><h3>Kein Aufwand für die IT</h3><p>Betriebe sollen nur Unterlagen nutzen, die sie schon haben, ohne Anbindung an ihre Systeme.</p></div>
-    <div><h3>Datenschutz von Anfang an mitgedacht</h3><p>Die Daten sollen auf Servern in der EU liegen. Die Unterlagen eines Betriebs sollen nur für die eigenen Azubis sichtbar sein, private Angaben sollen nur dann beim Betrieb ankommen, wenn der Azubi sie selbst freigibt.</p></div>
+<section class="s-chaos" id="chaos" aria-labelledby="chaos-h">
+  <div class="stick">
+    <div class="chaos-lead wrap"><h2 class="words"><span>Mit</span> <span>der</span> <span>Ausbildung</span> <span>kommt</span> <span>alles</span> <span>auf</span> <span>einmal.</span></h2></div>
+    <ul class="fly" aria-label="Was am Anfang alles auf einen zukommt">
+      <li class="pc red" style="--x:-16;--y:-12;--r:-14"><div class="face front"><span class="idx tl" aria-hidden="true">A<i>♥</i></span><span class="pip" aria-hidden="true">♥</span><b>Zeiterfassung</b><span class="idx br" aria-hidden="true">A<i>♥</i></span></div><div class="face back" aria-hidden="true"></div></li>
+      <li class="pc blk" style="--x:14;--y:-14;--r:10"><div class="face front"><span class="idx tl" aria-hidden="true">K<i>♠</i></span><span class="pip" aria-hidden="true">♠</span><b>Fristen</b><span class="idx br" aria-hidden="true">K<i>♠</i></span></div><div class="face back" aria-hidden="true"></div></li>
+      <li class="pc red" style="--x:-4;--y:-2;--r:-6"><div class="face front"><span class="idx tl" aria-hidden="true">Q<i>♦</i></span><span class="pip" aria-hidden="true">♦</span><b>Briefe vom Amt</b><span class="idx br" aria-hidden="true">Q<i>♦</i></span></div><div class="face back" aria-hidden="true"></div></li>
+      <li class="pc blk" style="--x:18;--y:4;--r:8"><div class="face front"><span class="idx tl" aria-hidden="true">J<i>♣</i></span><span class="pip" aria-hidden="true">♣</span><b>Die erste eigene Wohnung</b><span class="idx br" aria-hidden="true">J<i>♣</i></span></div><div class="face back" aria-hidden="true"></div></li>
+      <li class="pc red" style="--x:-20;--y:10;--r:12"><div class="face front"><span class="idx tl" aria-hidden="true">10<i>♥</i></span><span class="pip" aria-hidden="true">♥</span><b>Neue Kollegen</b><span class="idx br" aria-hidden="true">10<i>♥</i></span></div><div class="face back" aria-hidden="true"></div></li>
+      <li class="pc blk" style="--x:4;--y:14;--r:-10"><div class="face front"><span class="idx tl" aria-hidden="true">9<i>♠</i></span><span class="pip" aria-hidden="true">♠</span><b>Wer ist zuständig?</b><span class="idx br" aria-hidden="true">9<i>♠</i></span></div><div class="face back" aria-hidden="true"></div></li>
+      <li class="pc red" style="--x:-10;--y:-18;--r:6"><div class="face front"><span class="idx tl" aria-hidden="true">8<i>♦</i></span><span class="pip" aria-hidden="true">♦</span><b>Zum ersten Mal allein</b><span class="idx br" aria-hidden="true">8<i>♦</i></span></div><div class="face back" aria-hidden="true"></div></li>
+      <li class="pc blk" style="--x:22;--y:-6;--r:-16"><div class="face front"><span class="idx tl" aria-hidden="true">7<i>♣</i></span><span class="pip" aria-hidden="true">♣</span><b>Berufsschule</b><span class="idx br" aria-hidden="true">7<i>♣</i></span></div><div class="face back" aria-hidden="true"></div></li>
+      <li class="pc red" style="--x:-24;--y:0;--r:18"><div class="face front"><span class="idx tl" aria-hidden="true">6<i>♥</i></span><span class="pip" aria-hidden="true">♥</span><b>Rundfunkbeitrag</b><span class="idx br" aria-hidden="true">6<i>♥</i></span></div><div class="face back" aria-hidden="true"></div></li>
+      <li class="pc blk" style="--x:8;--y:-8;--r:-4"><div class="face front"><span class="idx tl" aria-hidden="true">5<i>♠</i></span><span class="pip" aria-hidden="true">♠</span><b>Umzug</b><span class="idx br" aria-hidden="true">5<i>♠</i></span></div><div class="face back" aria-hidden="true"></div></li>
+    </ul>
+    <div class="chaos-text">
+      <h2 id="chaos-h">Der Betrieb ist neu.<br>Der Alltag auch.</h2>
+      <p>Und die Fragen kommen schneller als die Antworten.</p>
+    </div>
   </div>
 </section>
 
-<section id="team" class="wrap block">
-  <div class="team">
-    <div>
-      <h2 class="h2">Wer wir sind</h2>
-      <p>Wir sind vier Azubis an der John‑F.‑Kennedy‑Schule in Esslingen und wissen selbst, wo es beim Start hakt. Life Admin entwickeln wir im Gründerwettbewerb Jugend gründet. Gerade entwerfen wir die erste Version, und die Erfahrung von Ausbildungsbetrieben fließt direkt ein. Für Azubis soll die App kostenlos sein.</p>
+<section class="s-numbers wrap" aria-labelledby="zahlen-h">
+  <p class="eyebrow">Unsere Umfrage</p>
+  <h2 class="h2" id="zahlen-h">Damit sind wir nicht allein.</h2>
+  <div class="stats">
+    <div class="stat">
+      <p class="num"><span class="sr">68 %</span><span aria-hidden="true"><span class="count" data-to="68">68</span><small>%</small></span></p>
+      <p>Fast 7 von 10 fühlen sich bei Versicherungen, Steuern und Wohnungssuche schlecht informiert.</p>
     </div>
-    <div class="ask">
-      <p class="ask-h">Sie bilden aus?</p>
-      <p>Helfen Sie uns mit fünf Minuten in unserer Umfrage, oder schreiben Sie uns direkt.</p>
-      <a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLScT10VEf6B8ogSbmavc-z9oeF6GO6FJwXLNmKIJ01Z1cHeh7Q/viewform">Zur Umfrage</a>
+    <div class="stat alt">
+      <p class="num"><span class="sr">77 %</span><span aria-hidden="true"><span class="count" data-to="77">77</span><small>%</small></span></p>
+      <p>Mehr als 3 von 4 fänden einen Betrieb attraktiver, der sie bei solchen Themen unterstützt.</p>
+    </div>
+  </div>
+  <p class="source">Online-Umfrage unter 65 Azubis, November 2026. Gezählt sind die Antworten 1 und 2 (schlecht informiert) bzw. 4 und 5 (attraktiver) auf einer Skala von 1 bis 5.</p>
+</section>
+
+<section class="s-answer wrap" id="idee" aria-labelledby="idee-h">
+  <div class="reveal-text">
+    <h2 id="idee-h">Darum <span class="grad">LifeAdmin</span>.</h2>
+    <p class="sub">Eine App, die Azubis im Betrieb und privat zur Seite steht.</p>
+  </div>
+</section>
+
+<section id="betriebe" class="s-voices wrap" aria-labelledby="betriebe-h">
+  <p class="eyebrow">Aus unseren Gesprächen mit Betrieben</p>
+  <h2 class="h2" id="betriebe-h">Auch Ausbilder kennen das.</h2>
+  <ul class="voices">
+    <li><p>„Die Krankmeldung erklären wir nach drei Monaten noch einmal.“</p></li>
+    <li><p>„Die ersten zwei Monate sind für mich sehr zeitintensiv.“</p></li>
+    <li><p>„Am Ende landen die Fragen trotzdem bei mir.“</p></li>
+  </ul>
+  <p class="source">Sinngemäß und anonym aus Gesprächen mit Ausbildungsverantwortlichen, Dezember 2026.</p>
+</section>
+
+<section id="weg" class="s-way wrap" aria-labelledby="weg-h">
+  <p class="eyebrow">Unser Weg</p>
+  <h2 class="h2" id="weg-h">Von der Idee zum Businessplan.</h2>
+  <div class="track" aria-hidden="true"><span class="fill"></span></div>
+  <ol class="chapters">
+    <li><span class="when">Oktober 2026</span><h3>Die Idee</h3><p>Entstanden in unserer Berufsschulklasse.</p></li>
+    <li><span class="when">November 2026</span><h3>Zuhören</h3><p>Umfrage unter Azubis, erste Kontakte zu Betrieben.</p></li>
+    <li><span class="when">Dezember 2026</span><h3>Austausch</h3><p>Gespräche mit Ausbildungsbetrieben in Baden-Württemberg und ein erster Prototyp.</p></li>
+    <li><span class="when">Januar 2027</span><h3>Businessplan</h3><p>Abgabe bei Jugend gründet.</p></li>
+  </ol>
+</section>
+
+<section id="team" class="s-team wrap" aria-labelledby="team-h">
+  <div>
+    <p class="eyebrow">Wer wir sind</p>
+    <h2 class="h2" id="team-h">Vier Azubis, die den Start selbst erlebt haben.</h2>
+  </div>
+  <div class="team-copy">
+    <p>Wir lernen zusammen an der <span class="nb">John-F.-Kennedy-Schule</span> in Esslingen und arbeiten neben unserer Ausbildung an LifeAdmin.</p>
+    <p class="badge"><span class="dot" aria-hidden="true"></span>Teilnehmer bei Jugend gründet 2026/27</p>
+  </div>
+  <ul class="hand team-hand" aria-label="Unser Team"><li class="hc red" style="--rot:-4deg"><span class="idx tl" aria-hidden="true">F<i>♥</i></span><span class="pip" aria-hidden="true">♥</span><b>Frederik</b><span class="role">Strategie &amp; Finanzen</span><span class="idx br" aria-hidden="true">F<i>♥</i></span></li><li class="hc blk" style="--rot:2deg"><span class="idx tl" aria-hidden="true">M<i>♠</i></span><span class="pip" aria-hidden="true">♠</span><b>Max</b><span class="role">Marketing &amp; Wettbewerb</span><span class="idx br" aria-hidden="true">M<i>♠</i></span></li><li class="hc red" style="--rot:-2deg"><span class="idx tl" aria-hidden="true">L<i>♦</i></span><span class="pip" aria-hidden="true">♦</span><b>Luca</b><span class="role">Produkt &amp; Technik</span><span class="idx br" aria-hidden="true">L<i>♦</i></span></li><li class="hc blk" style="--rot:4deg"><span class="idx tl" aria-hidden="true">F<i>♣</i></span><span class="pip" aria-hidden="true">♣</span><b>Fabio</b><span class="role">Qualität &amp; Nutzererlebnis</span><span class="idx br" aria-hidden="true">F<i>♣</i></span></li></ul>
+</section>
+
+<section id="mitmachen" class="s-join wrap" aria-labelledby="mit-h">
+  <p class="eyebrow">Kontakt</p>
+  <h2 class="h2" id="mit-h">Mitmachen.</h2>
+  <div class="join-grid">
+    <div class="join-box">
+      <p class="join-h">Du bist Azubi?</p>
+      <p>Fünf Minuten, anonym. Erzähl uns, wo es bei dir gehakt hat.</p>
+      <a class="btn primary" href="azubis.html">Zur Azubi-Seite</a>
+      <a class="mail coral" href="https://docs.google.com/forms/d/e/1FAIpQLSfKDtEpDNWp-bGE1fGkD1Xztu2fmt-2gJh7bngPiWwF5RKbiQ/viewform">Direkt zur Umfrage</a>
+    </div>
+    <div class="join-box">
+      <p class="join-h">Sie bilden aus?</p>
+      <p>Erzählen Sie uns, was Ihre Azubis am Anfang fragen. Ihre Erfahrung fließt direkt in LifeAdmin ein.</p>
+      <a class="btn blue" href="mailto:team@lifeadmin-app.de?subject=LifeAdmin%3A%20Nachricht%20von%20einem%20Ausbildungsbetrieb">Nachricht schreiben</a>
       <a class="mail" href="mailto:team@lifeadmin-app.de">team@lifeadmin-app.de</a>
-      <p class="azubi-hint">Du bist selbst Azubi? <a href="azubis.html">Hier geht es zu unserer Umfrage für Azubis.</a></p>
     </div>
   </div>
 </section>
-</div>
 </main>
-<div class="light">
-<footer class="wrap foot">
-  <span class="logo small">Life <span>Admin</span></span>
+
+<footer class="wrap foot foot-dark">
+  <span class="logo small"><svg class="mark" viewBox="0 0 64 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#d45a38"/><circle cx="44" cy="20" r="18" fill="#3559d1"/><path d="M32 6.58A18 18 0 0 1 32 33.42A18 18 0 0 1 32 6.58Z" fill="#fff"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><rect x="7" y="16" width="14" height="10.5" rx="2"/><path d="M11 16v-2.6h6V16"/><path d="M44.5 21.5 51 15l6.5 6.5M46.5 20v7.5h9V20"/></g></svg>LifeAdmin</span>
   <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
 </footer>
-</div>
+<div class="grain" aria-hidden="true"></div>
 
-<script src="site.js" defer></script>
+<script src="site.js?v=3" defer></script>
 </body>
 </html>
