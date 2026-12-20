@@ -433,3 +433,8 @@ html:not(.motion) .chaos-lead h2{margin-left:auto;margin-right:auto}
 .team-copy{min-width:0}
 @media (max-width:340px){.team-copy .badge,.be-badge{white-space:normal;padding:8px 12px}}
 @media (max-width:700px){.motion .pc .front b{font-size:max(11px,calc(var(--w)*.095))}.bar nav a{min-height:44px;display:inline-flex;align-items:center;padding-top:0;padding-bottom:0}}
+/* Live-Runde C */
+@media (max-width:360px){.motion .pc .front b{font-size:max(10.5px,calc(var(--w)*.095))}}
+.motion .pc .front b{-webkit-hyphens:manual;hyphens:manual;overflow-wrap:anywhere}
+@media (max-height:500px){.motion .pc .front b{font-size:max(10px,calc(var(--w)*.095))}}
+@media (max-width:700px){.bar .logo{min-height:44px}}
