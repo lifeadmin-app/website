@@ -56,15 +56,15 @@
 
     if(chaos&&inView(chaos)){
       var p=prog(chaos);
-      var lf=clamp((p-0.08)/0.14,0,1);
+      var lf=clamp((p-0.05)/0.1,0,1);
       lead.style.opacity=(1-lf).toFixed(3);
       lead.style.transform='translateY(-50%) translateY('+(-lf*60).toFixed(1)+'px) scale('+(1-lf*0.06).toFixed(3)+')';
       var cw=cards[0].offsetWidth||180, chh=cw*1.4, W=window.innerWidth;
-      var cols=W<700?3:5, jx=W<700?0.25:(W<=1100?0.3:0.5), jy=W<700?0.2:(W<=1100?0.3:0.5), gapX=Math.min(cw*1.1,(W-24-cw)/(cols-1)), gapY=chh*1.08, rows=Math.ceil(n/cols);
+      var cols=W<700?3:5, jx=W<700?0.25:(W<=1100?0.3:0.5), jy=W<700?0.2:(W<=1100?0.3:0.5), gapX=Math.min(cw*1.1,(W-24-cw)/(cols-1)), rows=Math.ceil(n/cols), hh=top?top.offsetHeight:0, gapY=Math.max(chh*0.72,Math.min(chh*1.08,(vh-hh-28-chh)/Math.max(1,rows-1)));
       for(var i=0;i<n;i++){
-        var w=cards[i], d=data[i], s=0.06+i/n*0.52, lp=clamp((p-s)/0.2,0,1), e=ease(lp);
+        var w=cards[i], d=data[i], s=0.1+i/n*0.48, lp=clamp((p-s)/0.18,0,1), e=ease(lp);
         var row=Math.floor(i/cols), col=i%cols, inRow=Math.min(cols,n-row*cols);
-        var tx=(col-(inRow-1)/2)*gapX+d.x*jx, ty=(row-(rows-1)/2)*gapY+18+d.y*jy;
+        var tx=(col-(inRow-1)/2)*gapX+d.x*jx, ty=(row-(rows-1)/2)*gapY+hh/2+d.y*jy;
         var dir=(i%2?1:-1), rz0=d.r*0.3;
         // verdeckt aus der Tiefe, im Flug umdrehen, in einer Auslage landen
         var z=(1-e)*-1600, sx=tx+(1-e)*dir*W*0.25, sy=ty+(1-e)*(i%3-1)*vh*0.3;
@@ -72,7 +72,7 @@
         var out=p>0.76?(p-0.76)/0.24:0;
         w.style.transform='translate(-50%,-50%) translate3d('+sx.toFixed(1)+'px,'+sy.toFixed(1)+'px,'+(z-out*300).toFixed(0)+'px) rotateX('+rx.toFixed(1)+'deg) rotateY('+ry.toFixed(1)+'deg) rotateZ('+rz.toFixed(1)+'deg)';
         var edge=Math.min(1,Math.abs(Math.cos(ry*Math.PI/180))*3);
-        var ov=clamp(lp*3,0,1)*clamp(1-out*1.8,0.06,1)*edge, cy=Math.cos(ry*Math.PI/180)*Math.cos(rx*Math.PI/180);
+        var ov=clamp(lp*5,0,1)*clamp(1-out*1.8,0.06,1)*edge, cy=Math.cos(ry*Math.PI/180)*Math.cos(rx*Math.PI/180);
         w.style.setProperty('--of',(cy>0?ov:0).toFixed(3));
         w.style.setProperty('--ob',(cy>0?0:ov).toFixed(3));
         w.style.zIndex=i;
