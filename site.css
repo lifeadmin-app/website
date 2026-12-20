@@ -438,3 +438,7 @@ html:not(.motion) .chaos-lead h2{margin-left:auto;margin-right:auto}
 .motion .pc .front b{-webkit-hyphens:manual;hyphens:manual;overflow-wrap:anywhere}
 @media (max-height:500px){.motion .pc .front b{font-size:max(10px,calc(var(--w)*.095))}}
 @media (max-width:700px){.bar .logo{min-height:44px}}
+/* Zeitleiste mit Ziel */
+@media (min-width:901px){.chapters{grid-template-columns:repeat(5,1fr);gap:24px}.chapters h3{font-size:24px}}
+.chapters .goal .when{color:var(--coral)}
+.chapters .goal h3{background:linear-gradient(90deg,var(--coral),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
