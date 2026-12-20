@@ -77,15 +77,15 @@ main,.foot-dark{position:relative;z-index:2}
 .words{font-family:var(--display);font-weight:700;font-size:clamp(48px,8.4vw,128px);line-height:.95;letter-spacing:-.03em;max-width:12ch;margin:0;color:#fff;text-shadow:0 10px 60px rgba(0,0,0,.35)}
 .words span{display:inline-block}
 .words span:nth-child(7){color:var(--coral)}
-.motion .words span{opacity:.0;filter:blur(14px);transition:opacity 1s ease,filter 1s ease}
+.motion .words span{opacity:.0;filter:blur(14px);transition:opacity .6s ease,filter .6s ease}
 .motion .words.in span{opacity:1;filter:none;transform:none}
-.motion .words span:nth-child(1){transition-delay:.2s}
-.motion .words span:nth-child(2){transition-delay:.32s}
-.motion .words span:nth-child(3){transition-delay:.44s}
-.motion .words span:nth-child(4){transition-delay:.62s}
-.motion .words span:nth-child(5){transition-delay:.74s}
-.motion .words span:nth-child(6){transition-delay:.86s}
-.motion .words span:nth-child(7){transition-delay:1.05s}
+.motion .words span:nth-child(1){transition-delay:.1s}
+.motion .words span:nth-child(2){transition-delay:.16s}
+.motion .words span:nth-child(3){transition-delay:.22s}
+.motion .words span:nth-child(4){transition-delay:.31s}
+.motion .words span:nth-child(5){transition-delay:.37s}
+.motion .words span:nth-child(6){transition-delay:.43s}
+.motion .words span:nth-child(7){transition-delay:.52s}
 @keyframes word{to{opacity:1;filter:blur(0);transform:none}}
 @keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
 /* Szenen mit Scroll */
@@ -424,7 +424,12 @@ html:not(.motion) .chaos-lead h2{margin-left:auto;margin-right:auto}
 /* Live-Runde A */
 .top.solid{background:rgba(18,17,46,.9)}
 .az-copy{min-width:0}
-@media (max-width:600px){.az-meta .sep2{display:none}.az-meta .nb{display:block;margin-top:4px}}
-@media (max-width:340px){.nb{white-space:normal}}
+@media (max-width:1180px){.az-meta .sep2{display:none}.az-meta .nb{display:block;margin-top:4px}}
+@media (max-width:340px){.az-meta .nb{white-space:normal}}
 @media (max-width:700px){.bar nav a{padding-top:10px;padding-bottom:10px}}
 .az-meta .sep2{color:inherit;margin:0}
+/* Live-Runde B */
+.top.solid{background:rgba(18,17,46,.95)}
+.team-copy{min-width:0}
+@media (max-width:340px){.team-copy .badge,.be-badge{white-space:normal;padding:8px 12px}}
+@media (max-width:700px){.motion .pc .front b{font-size:max(11px,calc(var(--w)*.095))}.bar nav a{min-height:44px;display:inline-flex;align-items:center;padding-top:0;padding-bottom:0}}

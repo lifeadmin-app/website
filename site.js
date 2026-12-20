@@ -60,7 +60,7 @@
       lead.style.opacity=(1-lf).toFixed(3);
       lead.style.transform='translateY(-50%) translateY('+(-lf*60).toFixed(1)+'px) scale('+(1-lf*0.06).toFixed(3)+')';
       var cw=cards[0].offsetWidth||180, chh=cw*1.4, W=window.innerWidth;
-      var cols=W<700?3:5, jx=W<700?0.25:(W<=1100?0.3:0.5), jy=W<700?0.2:(W<=1100?0.3:0.5), gapX=Math.min(cw*1.1,(W-24-cw)/(cols-1)), rows=Math.ceil(n/cols), hh=top?top.offsetHeight:0, gapY=Math.max(chh*0.72,Math.min(chh*1.08,(vh-hh-28-chh)/Math.max(1,rows-1)));
+      var cols=W<700?3:5, jx=W<700?0.25:(W<=1100?0.3:0.5), jy=W<700?0.2:(W<=1100?0.3:0.5), gapX=Math.min(cw*1.1,(W-24-cw)/(cols-1)), rows=Math.ceil(n/cols), hh=top?top.offsetHeight:0, sh=(chaos.querySelector('.stick')||{}).clientHeight||vh, gapY=Math.max(chh*0.72,Math.min(chh*1.08,(sh-hh-28-chh)/Math.max(1,rows-1)));
       for(var i=0;i<n;i++){
         var w=cards[i], d=data[i], s=0.1+i/n*0.48, lp=clamp((p-s)/0.18,0,1), e=ease(lp);
         var row=Math.floor(i/cols), col=i%cols, inRow=Math.min(cols,n-row*cols);
